@@ -12,6 +12,11 @@ import pandas as pd
 from .genesets import ALIASES
 
 XENA_HUB = "https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download"
+# Mirrors tried in order if the primary hub refuses a file.
+XENA_MIRRORS = (
+    XENA_HUB,
+    "https://tcga.xenahubs.net/download",
+)
 
 # TCGA sample-type codes (barcode characters 14-15).
 SAMPLE_TYPES = {"01": "Tumor", "02": "Tumor", "06": "Metastatic", "11": "Normal"}
@@ -27,6 +32,20 @@ def xena_urls(cohort: str) -> dict[str, str]:
     }
 
 
+def _mirror_urls(url: str) -> list[str]:
+    """The same file on each Xena mirror; the %2F and / path forms are both tried."""
+    rel = url[len(XENA_HUB):] if url.startswith(XENA_HUB) else None
+    if rel is None:
+        return [url]
+    out = []
+    for hub in XENA_MIRRORS:
+        for path in (rel, rel.replace("%2F", "/")):
+            u = hub + path
+            if u not in out:
+                out.append(u)
+    return out
+
+
 def fetch_cohort(cohort: str, outdir: str | Path, overwrite: bool = False) -> dict[str, Path]:
     """Download expression, clinical and survival tables for a TCGA cohort."""
     outdir = Path(outdir)
@@ -38,11 +57,19 @@ def fetch_cohort(cohort: str, outdir: str | Path, overwrite: bool = False) -> di
             paths[kind] = dest
             continue
         tmp = dest.with_suffix(".download")
-        try:
-            with urllib.request.urlopen(url, timeout=300) as r, open(tmp, "wb") as fh:
-                shutil.copyfileobj(r, fh)
-        except Exception as exc:  # clinical/survival are optional; expression is not
-            tmp.unlink(missing_ok=True)
+        exc = None
+        for candidate in _mirror_urls(url):
+            try:
+                req = urllib.request.Request(candidate, headers={"User-Agent": "sphingomap"})
+                with urllib.request.urlopen(req, timeout=300) as r, open(tmp, "wb") as fh:
+                    shutil.copyfileobj(r, fh)
+                url = candidate
+                exc = None
+                break
+            except Exception as e:  # try the next mirror
+                exc = e
+                tmp.unlink(missing_ok=True)
+        if exc is not None:  # clinical/survival are optional; expression is not
             if kind == "expression":
                 raise RuntimeError(f"Could not download {url}: {exc}") from exc
             warnings.warn(f"Skipping {cohort} {kind}: {exc}", stacklevel=2)
