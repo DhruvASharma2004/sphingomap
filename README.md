@@ -46,6 +46,23 @@ re-wired in tumors, does the pattern differ between tissues, and does it track w
 All four have enough solid-tissue normal samples for tumor-vs-normal and matched-pair tests.
 Each report is regenerated automatically by the [TCGA workflow](.github/workflows/tcga.yml).
 
+## Results
+
+| Cohort | Tumors | Normals (matched pairs) | Pathway genes changed* | Rheostat index, tumor vs normal | Rheostat and overall survival |
+|---|---:|---:|---:|---:|---|
+| Kidney (KIRC) | 533 | 72 (72) | 22 of 44 | **+0.33 SD** | **Higher index, better survival:** Cox HR 0.71 per unit (95% CI 0.61–0.83), p = 2×10⁻⁵ |
+| Liver (LIHC) | 373 | 50 (50) | 24 of 45 | −0.74 SD | Not significant (Cox p = 0.12) |
+| Lung (LUAD) | 517 | 59 (58) | 19 of 44 | −1.75 SD | Not significant (Cox p = 0.67) |
+| Breast (BRCA) | 1,097 | 114 (114) | 21 of 46 | −2.00 SD | Not significant (Cox p = 0.94) |
+
+\*FDR < 0.05 and |log2FC| ≥ 0.5, among expressed genes. All tumor-vs-normal rheostat shifts have FDR < 10⁻⁵.
+
+- **The rheostat moves in different directions by tissue.** Kidney tumors shift toward the pro-survival (S1P/glycosphingolipid) side; liver, lung and breast tumors shift the other way. A single "cancer sphingolipid signature" does not hold across tissues.
+- **Kidney cancer is the clearest clinical signal.** The rheostat index falls with advancing stage (Spearman ρ = −0.16, p = 0.0003), and tumors above the median live longer (log-rank p = 0.002).
+- **The S1P exporter *SPNS2* is among the largest decreases in all four cancers**, and *SPTLC3* and *SGMS2* fall in liver, lung and breast.
+
+These are transcript-level, exploratory associations; see [Limitations](#limitations).
+
 ## Quick start
 
 ```bash
