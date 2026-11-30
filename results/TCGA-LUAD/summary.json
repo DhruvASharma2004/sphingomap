@@ -1,0 +1,128 @@
+{
+  "label": "TCGA-LUAD",
+  "version": "0.1.0",
+  "date": "2026-11-30",
+  "n_tumor": 517,
+  "n_normal": 59,
+  "n_pathway_genes_found": 46,
+  "missing_genes": [],
+  "n_expressed": 44,
+  "n_matched_pairs": 58,
+  "n_significant": 19,
+  "top_up": [
+    "SGPP2",
+    "SGPL1",
+    "ASAH2",
+    "CERS1",
+    "CERS6",
+    "SMPD4",
+    "GBA1"
+  ],
+  "top_down": [
+    "S1PR1",
+    "S1PR4",
+    "S1PR5",
+    "SPNS2",
+    "SGMS2",
+    "SPTLC3",
+    "ASAH1",
+    "SGMS1"
+  ],
+  "score_tests": [
+    {
+      "gene": "ceramide_catabolism",
+      "mean_difference": -1.130191,
+      "p_welch": 0.0,
+      "fdr": 0.0
+    },
+    {
+      "gene": "rheostat_index",
+      "mean_difference": -1.747886,
+      "p_welch": 0.0,
+      "fdr": 0.0
+    },
+    {
+      "gene": "sphingomyelin_cycle",
+      "mean_difference": -0.631818,
+      "p_welch": 0.0,
+      "fdr": 0.0
+    },
+    {
+      "gene": "s1p_axis",
+      "mean_difference": -0.580501,
+      "p_welch": 0.0,
+      "fdr": 0.0
+    },
+    {
+      "gene": "de_novo_synthesis",
+      "mean_difference": -0.472296,
+      "p_welch": 0.0,
+      "fdr": 0.0
+    },
+    {
+      "gene": "glycosphingolipid_branch",
+      "mean_difference": -0.072685,
+      "p_welch": 0.208813,
+      "fdr": 0.208813
+    }
+  ],
+  "stage_tests": [
+    {
+      "score": "de_novo_synthesis",
+      "n": 509,
+      "p_kruskal": 0.000328,
+      "spearman_rho": -0.161184,
+      "p_spearman": 0.000261,
+      "fdr_kruskal": 0.001967
+    },
+    {
+      "score": "sphingomyelin_cycle",
+      "n": 509,
+      "p_kruskal": 0.155423,
+      "spearman_rho": -0.098525,
+      "p_spearman": 0.026232,
+      "fdr_kruskal": 0.310846
+    },
+    {
+      "score": "ceramide_catabolism",
+      "n": 509,
+      "p_kruskal": 0.288132,
+      "spearman_rho": -0.079744,
+      "p_spearman": 0.072251,
+      "fdr_kruskal": 0.432198
+    },
+    {
+      "score": "s1p_axis",
+      "n": 509,
+      "p_kruskal": 0.493301,
+      "spearman_rho": -0.043061,
+      "p_spearman": 0.33227,
+      "fdr_kruskal": 0.591961
+    },
+    {
+      "score": "glycosphingolipid_branch",
+      "n": 509,
+      "p_kruskal": 0.098137,
+      "spearman_rho": -0.108192,
+      "p_spearman": 0.014602,
+      "fdr_kruskal": 0.29441
+    },
+    {
+      "score": "rheostat_index",
+      "n": 509,
+      "p_kruskal": 0.753908,
+      "spearman_rho": -0.031715,
+      "p_spearman": 0.475267,
+      "fdr_kruskal": 0.753908
+    }
+  ],
+  "survival_rheostat": {
+    "n": 504,
+    "events": 182,
+    "logrank_p": 0.6390699330056882,
+    "cox_hr_per_unit": 0.9739786543274561,
+    "cox_hr_ci_low": 0.86204508521384,
+    "cox_hr_ci_high": 1.1004464097724107,
+    "cox_p": 0.6720825829491986
+  }
+}
